@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지막 리뷰 (Last Review) — 사라진 가게들의 리뷰로 읽는 추리 잡지</title>
+<meta name="description" content="사라지거나 망가진 인디 가게·앱의 마지막 리뷰를 시간순으로 읽고, 모순에 핀을 꽂아 진짜 원인을 밝히는 짧은 브라우저 추리 게임. 에피소드 4편 · 리뷰 32장 · 엔딩 도감 4종. 등장하는 모든 가게·앱·인물은 가상의 픽션입니다.">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --paper:#f1e8d6;
+  --paper-2:#f8f2e6;
+  --paper-3:#e9dfc9;
+  --ink:#211c17;
+  --ink-2:#3d352c;
+  --muted:#7b6f5e;
+  --hair:rgba(33,28,23,.17);
+  --hair-2:rgba(33,28,23,.10);
+  --wine:#75243a;
+  --wine-deep:#581a2b;
+  --olive:#555a2c;
+  --olive-deep:#3f4420;
+  --shadow:0 1px 0 rgba(33,28,23,.04),0 18px 40px -30px rgba(33,28,23,.4);
+  --serif:"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Nanum Myeongjo","Batang",Georgia,"Times New Roman",serif;
+  --sans:"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none !important}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.modal-open{overflow:hidden}
+#app{position:relative;z-index:1}
+button{font-family:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 36px}
+.kicker{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--wine);margin:0;line-height:1.4}
+
+/* ───────── Home: masthead ───────── */
+.masthead{border-bottom:1px solid var(--ink);padding-bottom:30px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0 11px;border-bottom:1px solid var(--hair);font-size:12.5px;letter-spacing:.12em;color:var(--ink-2);font-weight:600}
+.mast-top span:nth-child(2){color:var(--muted);letter-spacing:.05em;font-weight:500}
+.mast-title{text-align:center;padding:40px 0 24px}
+.mast-eng{display:block;font-size:13px;letter-spacing:.44em;font-weight:700;color:var(--wine);margin-bottom:14px}
+.mast-h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(52px,7vw,88px);line-height:1.04;letter-spacing:-.02em;color:var(--ink)}
+.mast-sub{margin:16px auto 0;max-width:660px;font-family:var(--serif);font-size:18.5px;line-height:1.7;color:var(--ink-2)}
+
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;padding:36px 0 6px}
+.hero-lede{margin:0;font-family:var(--serif);font-size:20px;line-height:1.88;color:var(--ink-2);word-break:keep-all}
+.hero-stats{display:flex;gap:34px;margin-top:30px;border-top:1px solid var(--hair);padding-top:22px}
+.stat b{display:block;font-family:var(--serif);font-size:38px;line-height:1;color:var(--wine);font-weight:700}
+.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);letter-spacing:.03em}
+.editor-note{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:26px 28px 22px;box-shadow:var(--shadow);align-self:start}
+.en-quote{font-family:var(--serif);font-size:21px;line-height:1.72;margin:14px 0 16px;color:var(--ink);word-break:keep-all}
+.en-by{font-size:13px;color:var(--muted);letter-spacing:.05em;margin:0}
+
+.sec{margin-top:60px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:24px}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:34px;letter-spacing:-.01em}
+.sec-head p{margin:0;font-size:14px;color:var(--muted)}
+
+.ep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ep-card{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;box-shadow:0 12px 30px -26px rgba(33,28,23,.45);transition:transform .22s ease,box-shadow .22s ease}
+.ep-card:hover{transform:translateY(-3px);box-shadow:0 22px 36px -24px rgba(33,28,23,.4)}
+.ep-open{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;background:none;border:0;padding:24px 28px 20px;color:inherit;font:inherit;cursor:pointer;border-radius:4px}
+.ep-open:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.ep-top{display:flex;justify-content:space-between;align-items:center;min-height:54px;margin-bottom:4px}
+.ep-title{display:block;font-family:var(--serif);font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:4px 0 8px}
+.ep-venue{display:block;font-size:14px;color:var(--olive);font-weight:600;letter-spacing:.02em}
+.ep-sum{display:block;margin:13px 0 18px;font-size:16px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.ep-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:15px;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);gap:12px}
+.ep-go{color:var(--wine);font-weight:700;white-space:nowrap}
+
+.stamp-todo{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:5px 12px}
+.grade-stamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border:2px solid var(--wine);border-radius:50%;color:var(--wine);transform:rotate(-8deg);font-family:var(--serif);line-height:1;background:transparent;flex:none}
+.grade-stamp b{font-size:25px;font-weight:700}
+.grade-stamp small{font-size:9px;letter-spacing:.06em;margin-top:3px;font-family:var(--sans);font-weight:700}
+
+.ending-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ending-tile{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:236px}
+.ending-tile.is-locked{background:transparent;border:1px dashed var(--hair);color:var(--muted)}
+.et-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:44px}
+.ending-tile.is-locked .kicker{color:var(--muted)}
+.lock-mark{font-family:var(--serif);font-size:30px;color:var(--hair);line-height:1}
+.et-title{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0 0 9px}
+.et-line{font-size:14px;line-height:1.66;color:var(--ink-2);margin:0 0 14px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ending-tile.is-locked .et-line{color:var(--muted)}
+.et-foot{margin:auto 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.03em;padding-top:11px;border-top:1px solid var(--hair)}
+.ending-tile .grade-stamp{width:42px;height:42px;border-width:1.5px}
+.ending-tile .grade-stamp b{font-size:19px}
+
+.site-foot{margin-top:68px;border-top:1px solid var(--ink);padding:24px 0 42px}
+.foot-grid{display:grid;grid-template-columns:1.35fr 1fr auto;gap:34px;align-items:start}
+.site-foot p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.foot-label{display:block;font-weight:700;color:var(--ink-2);margin-bottom:6px;font-size:12.5px;letter-spacing:.08em}
+.reset-btn{background:none;border:1px solid var(--hair);border-radius:999px;padding:9px 16px;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.reset-btn.is-armed{border-color:var(--wine);color:var(--wine);font-weight:700}
+.copy-credit{margin-top:10px !important;font-size:12.5px}
+
+/* ───────── Buttons ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--sans);font-size:16px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:background .18s,color .18s,border-color .18s,opacity .18s;letter-spacing:0;line-height:1.2}
+.btn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.btn-wine{background:var(--wine);color:#f8f1e4}
+.btn-wine:hover{background:var(--wine-deep)}
+.btn-wine:disabled{background:var(--paper-3);color:var(--muted);cursor:not-allowed;border-color:var(--hair)}
+.btn-ghost{background:transparent;border-color:var(--hair);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
+.btn-block{width:100%}
+
+/* ───────── Case view ───────── */
+.case-bar{position:sticky;top:0;z-index:40;background:rgba(241,232,214,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.case-bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:58px}
+.link-btn{background:none;border:0;padding:8px 2px;font-size:14.5px;font-weight:700;color:var(--ink-2);cursor:pointer;letter-spacing:.01em;flex:none}
+.link-btn:hover{color:var(--wine)}
+.case-bar-issue{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:600;white-space:nowrap}
+.case-bar-right{display:flex;align-items:center;gap:14px;flex:none}
+.pin-summary{font-size:13.5px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+
+.case-wrap{padding-top:32px}
+.case-head .kicker{margin-bottom:12px}
+.case-title{font-family:var(--serif);font-size:clamp(36px,4.6vw,56px);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px}
+.case-meta{font-size:14.5px;color:var(--olive);font-weight:600;margin:0 0 24px}
+.brief{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:22px 28px;max-width:860px}
+.brief-label{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:var(--wine);font-weight:700}
+.brief p{margin:0;font-family:var(--serif);font-size:18.5px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:46px;margin-top:34px;align-items:start}
+
+.rev-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.rev-head h2{margin:0;font-family:var(--serif);font-size:24px;letter-spacing:-.01em}
+.rev-head p{margin:0;font-size:13.5px;color:var(--muted)}
+.day-sep{display:flex;align-items:center;gap:14px;margin:24px 0 12px;font-size:12.5px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.day-sep::after{content:"";flex:1;height:1px;background:var(--hair)}
+.day-sep:first-child{margin-top:14px}
+.review{margin-bottom:14px}
+.rev-card{position:relative;background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:22px 26px 16px;transition:border-color .18s,box-shadow .18s,background .18s}
+.review.is-pinned .rev-card{border-color:rgba(117,36,58,.5);box-shadow:0 0 0 1px rgba(117,36,58,.2),0 16px 30px -26px rgba(117,36,58,.5);background:#f7eee2}
+.rev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+.rev-who{display:flex;align-items:center;gap:12px;min-width:0}
+.monogram{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--olive);color:var(--olive);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;font-weight:700;background:rgba(85,90,44,.07)}
+.rev-who-text{display:flex;flex-direction:column;min-width:0}
+.rev-author{font-weight:700;font-size:15.5px;line-height:1.3}
+.rev-when{font-size:13px;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.rev-score{display:flex;align-items:center;gap:8px;flex:none}
+.stars{display:inline-flex;gap:2px;font-size:16px;line-height:1}
+.stars .on{color:var(--wine)}
+.stars .off{color:#c9bca4}
+.star-num{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--wine)}
+.rev-body{margin:0;font-family:var(--serif);font-size:17px;line-height:1.82;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.rev-reply{margin:15px 0 0;background:var(--paper-3);border-radius:4px;padding:13px 18px 12px}
+.reply-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--olive);margin-bottom:4px}
+.rev-reply p{margin:0;font-size:15.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.rev-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(85,90,44,.35);background:rgba(85,90,44,.07);border-radius:3px;padding:7px 12px 7px 8px;max-width:100%}
+.badge-tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--paper-2);background:var(--olive);border-radius:2px;padding:3px 6px;white-space:nowrap}
+.badge-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;min-width:0;font-size:13.5px;line-height:1.45}
+.badge-text b{font-weight:700;color:var(--ink)}
+.badge-text span{color:var(--ink-2)}
+.rev-foot{display:flex;align-items:center;gap:12px;margin-top:15px;padding-top:13px;border-top:1px solid var(--hair)}
+.pin-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:700;cursor:pointer;transition:background .16s,color .16s,border-color .16s;flex:none}
+.pin-btn:hover{border-color:var(--wine);color:var(--wine)}
+.pin-btn[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#f8f1e4}
+.pin-btn:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.pin-note{font-size:12.5px;color:var(--muted)}
+.pinned-stamp{display:none;margin-left:auto;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--wine);border:1.5px solid var(--wine);border-radius:3px;padding:3px 9px;transform:rotate(-3deg);white-space:nowrap}
+.review.is-pinned .pinned-stamp{display:inline-block}
+.review.is-pinned .pin-note{display:none}
+
+.note-col{position:sticky;top:80px}
+.note-card{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:24px 24px 22px;box-shadow:var(--shadow)}
+.note-q{font-family:var(--serif);font-size:21px;line-height:1.45;margin:12px 0 18px;letter-spacing:-.01em}
+.note-pins h3{font-size:12.5px;letter-spacing:.1em;color:var(--olive);margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between}
+.note-pins h3 span{color:var(--wine)}
+#pinList{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.pin-empty{font-size:13.5px;color:var(--muted);line-height:1.6}
+.pin-chip{width:100%;text-align:left;background:transparent;border:1px solid var(--hair);border-radius:3px;padding:9px 11px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:2px}
+.pin-chip:hover{border-color:var(--wine)}
+.pc-author{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pc-when{font-size:12px;color:var(--muted)}
+.note-legend{margin:16px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.note-legend b{color:var(--wine);font-family:var(--serif);font-size:14px}
+
+/* ───────── Deduction modal ───────── */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(28,22,17,.56)}
+.sheet{position:relative;background:var(--paper);border-radius:8px;width:min(800px,100%);max-height:min(90vh,900px);display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 30px 16px;border-bottom:1px solid var(--hair)}
+.sheet-head h2{font-family:var(--serif);font-size:26px;line-height:1.3;margin:8px 0 0;letter-spacing:-.01em}
+.sheet-close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:transparent;font-size:16px;cursor:pointer;color:var(--ink-2);line-height:1}
+.sheet-close:hover{border-color:var(--ink)}
+.sheet-body{padding:20px 30px 6px;overflow-y:auto}
+.sheet-body::-webkit-scrollbar{width:10px}
+.sheet-body::-webkit-scrollbar-thumb{background:var(--hair);border-radius:5px}
+.deduct-step{margin-bottom:22px}
+.step-title{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;margin:0 0 12px;line-height:1.4}
+.step-no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ev-count{margin-left:auto;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--wine);letter-spacing:.04em;white-space:nowrap}
+.step-hint{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.step-hint.warn{color:var(--wine);font-weight:700}
+.cause-opts{display:flex;flex-direction:column;gap:10px}
+.cause-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:13px 16px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);cursor:pointer;min-height:56px;transition:border-color .15s,background .15s;word-break:keep-all}
+.cause-opt:hover{border-color:rgba(117,36,58,.5)}
+.cause-opt:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.cause-letter{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink-2);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink-2)}
+.cause-opt[aria-checked="true"]{border-color:var(--wine);background:#f8eee2;box-shadow:inset 0 0 0 1px var(--wine)}
+.cause-opt[aria-checked="true"] .cause-letter{background:var(--wine);border-color:var(--wine);color:#f8f1e4}
+.ev-list{display:flex;flex-direction:column;gap:8px}
+.ev-item{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid var(--hair);border-radius:4px;padding:10px 13px;font-family:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.ev-item:hover{border-color:rgba(117,36,58,.45)}
+.ev-item:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.ev-item[aria-pressed="true"]{border-color:var(--wine);background:#f8eee2;box-shadow:inset 0 0 0 1px var(--wine)}
+.ev-box{flex:none;width:22px;height:22px;border-radius:3px;border:1.5px solid var(--ink-2);margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#f8f1e4;line-height:1}
+.ev-item[aria-pressed="true"] .ev-box{background:var(--wine);border-color:var(--wine)}
+.ev-item[aria-pressed="true"] .ev-box::after{content:"✓"}
+.ev-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ev-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ev-author{font-size:14.5px}
+.ev-meta{font-size:12.5px;color:var(--muted)}
+.ev-pin{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--wine);border:1px solid var(--wine);border-radius:2px;padding:1px 5px;white-space:nowrap}
+.ev-quote{font-family:var(--serif);font-size:14.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.feedback{margin:2px 0 16px;border:1px solid rgba(117,36,58,.45);background:#f6e9e4;border-radius:4px;padding:18px 20px}
+.feedback h3{font-family:var(--serif);font-size:21px;margin:6px 0 8px;color:var(--wine-deep)}
+.feedback p{margin:0 0 8px;font-size:15.5px;line-height:1.72;color:var(--ink);word-break:keep-all}
+.feedback .fb-tries{font-size:13px;color:var(--muted);margin-bottom:10px}
+.sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 30px 19px;border-top:1px solid var(--hair);background:var(--paper)}
+.foot-note{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.foot-btns{display:flex;gap:10px;flex:none}
+.foot-btns .btn{white-space:nowrap}
+
+/* ───────── Ending view ───────── */
+.ending-wrap{padding-top:40px;max-width:980px}
+.ending-hero{display:flex;align-items:center;gap:28px;margin:14px 0 28px}
+.seal-big{flex:none;width:108px;height:108px;border-radius:50%;border:3px solid var(--wine);color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-family:var(--serif);position:relative;background:rgba(117,36,58,.04)}
+.seal-big::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(117,36,58,.55)}
+.seal-big span{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.12em}
+.seal-big b{font-size:50px;line-height:1;margin-top:2px}
+.ending-title{font-family:var(--serif);font-size:clamp(34px,4.4vw,52px);line-height:1.14;margin:0 0 10px;letter-spacing:-.02em}
+.ending-meta{font-size:14.5px;color:var(--olive);font-weight:600;margin:0 0 8px}
+.ending-gradenote{font-size:15px;color:var(--ink-2);margin:0}
+.ending-block{margin-bottom:34px;padding-top:24px;border-top:1px solid var(--hair)}
+.sec-label{font-family:var(--serif);font-size:24px;margin:0 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;letter-spacing:-.01em}
+.sec-label .minor{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.cause-answer{font-family:var(--serif);font-size:22px;line-height:1.6;margin:0;color:var(--ink);word-break:keep-all}
+.picked-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.picked-ev{background:var(--paper-2);border:1px solid var(--hair);border-radius:4px;padding:18px 20px}
+.pe-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pe-no{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.pe-weight{font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:3px 10px;border:1px solid var(--hair)}
+.pe-weight.w-key{color:#f8f1e4;background:var(--wine);border-color:var(--wine)}
+.pe-weight.w-support{color:var(--olive);border-color:rgba(85,90,44,.5);background:rgba(85,90,44,.08)}
+.pe-weight.w-noise{color:var(--muted);border-color:var(--hair)}
+.pe-who{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:14.5px}
+.pe-who span{color:var(--muted);font-size:13px}
+.pe-body{margin:8px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.timeline{list-style:none;margin:0;padding:0}
+.tl-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;padding:15px 0;border-bottom:1px solid var(--hair-2)}
+.tl-item:first-child{padding-top:2px}
+.tl-when{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--wine);letter-spacing:.01em;line-height:1.55}
+.tl-main h3{margin:0 0 4px;font-family:var(--serif);font-size:18px;line-height:1.4}
+.tl-main p{margin:0;font-size:15.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.ending-card{background:var(--wine);color:#f5ecdc;border-radius:6px;padding:28px 32px;margin-bottom:26px}
+.ending-card .kicker{color:#e0c3a4}
+.ending-name{font-family:var(--serif);font-size:30px;margin:10px 0 12px;line-height:1.25;color:#fbf3e3}
+.ending-epilogue{margin:0;font-family:var(--serif);font-size:17px;line-height:1.8;color:#f0e4cf;word-break:keep-all}
+.ending-stats{font-size:14px;color:var(--muted);margin-bottom:18px;letter-spacing:.02em}
+.ending-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.copy-status{margin:14px 0 0;min-height:24px;font-size:14.5px;color:var(--wine);font-weight:700}
+.copy-status.is-ok{color:var(--olive-deep)}
+
+/* ───────── Responsive ───────── */
+@media (max-width:1020px){
+  .case-grid{grid-template-columns:minmax(0,1fr) 264px;gap:32px}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:26px}
+  .ending-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-grid{grid-template-columns:1fr;gap:22px}
+  .note-col{position:static;order:-1}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
+  .tl-item{grid-template-columns:96px minmax(0,1fr);gap:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .mast-top{font-size:11px;letter-spacing:.06em;gap:8px;padding:12px 0 9px}
+  .mast-top span:nth-child(2){display:none}
+  .masthead{padding-bottom:22px}
+  .mast-title{padding:28px 0 18px}
+  .mast-eng{font-size:11px;letter-spacing:.34em;margin-bottom:10px}
+  .mast-sub{font-size:16.5px}
+  .hero{padding-top:22px}
+  .hero-lede{font-size:17.5px;line-height:1.8}
+  .hero-stats{gap:22px;margin-top:22px;padding-top:18px}
+  .stat b{font-size:30px}
+  .stat span{font-size:12.5px}
+  .editor-note{padding:20px 20px 18px}
+  .en-quote{font-size:18.5px}
+  .sec{margin-top:42px}
+  .sec-head{flex-direction:column;gap:6px;align-items:flex-start;margin-bottom:18px}
+  .sec-head h2{font-size:28px}
+  .ep-grid{grid-template-columns:1fr;gap:16px}
+  .ep-open{padding:20px 20px 18px}
+  .ep-title{font-size:23px}
+  .ending-grid{grid-template-columns:1fr}
+  .ending-tile{min-height:0}
+  .case-bar-issue{display:none}
+  .case-bar-in{height:54px}
+  .case-wrap{padding-top:22px}
+  .brief{padding:18px 18px}
+  .brief p{font-size:17px;line-height:1.75}
+  .case-grid{margin-top:24px}
+  .rev-card{padding:18px 16px 12px}
+  .rev-body{font-size:17px;line-height:1.78}
+  .rev-reply{padding:12px 14px}
+  .rev-foot{flex-wrap:wrap;gap:8px}
+  .pin-btn{min-height:44px}
+  .note-card{padding:18px 18px 16px}
+  .note-q{font-size:19px;margin:10px 0 14px}
+  .modal{padding:0;align-items:flex-end}
+  .sheet{width:100%;max-height:94vh;border-radius:14px 14px 0 0}
+  .sheet-head{padding:18px 18px 12px}
+  .sheet-head h2{font-size:21px}
+  .sheet-body{padding:16px 18px 4px}
+  .sheet-foot{flex-direction:column;align-items:stretch;padding:12px 18px 16px;gap:10px}
+  .foot-btns{width:100%}
+  .foot-btns .btn{flex:1;min-height:50px;padding:0 16px}
+  #deductCancel{flex:0 0 auto}
+  .cause-answer{font-size:20px}
+  .cause-opt{font-size:15.5px;padding:12px 13px;min-height:60px}
+  .ending-wrap{padding-top:26px}
+  .ending-hero{flex-direction:column;align-items:flex-start;gap:18px}
+  .seal-big{width:88px;height:88px}
+  .seal-big b{font-size:40px}
+  .picked-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .ending-card{padding:24px 22px}
+  .ending-name{font-size:25px}
+  .ending-actions .btn{flex:1 1 auto;min-height:50px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════════ HOME ═════════════ -->
+<section id="view-home" class="view">
+  <div class="wrap">
+    <header class="masthead">
+      <div class="mast-top">
+        <span>Vol. 01 · 2026년 겨울호</span>
+        <span>사라진 가게와 앱의 리뷰로 읽는 추리 잡지</span>
+        <span id="mastProgress">해결 0 / 4</span>
+      </div>
+      <div class="mast-title">
+        <span class="mast-eng">LAST REVIEW</span>
+        <h1 class="mast-h1">마지막 리뷰</h1>
+        <p class="mast-sub">별점 한 줄, 사장님 답글 한 줄. 가게가 사라진 뒤에도 남은 리뷰를 시간순으로 읽고, 그날 밤의 진짜 원인을 밝혀내는 짧은 추리 잡지.</p>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div>
+        <p class="hero-lede">문을 닫은 카페, 어느 아침 스토어에서 사라진 앱, 셔터가 내려진 사진관. 그들이 남긴 마지막 리뷰에는 늘 같은 문장이 숨어 있다. “그때 내가 거기 있었다면.” 리뷰 하나하나에 의심스러운 대목이 보이면 핀을 꽂고, 마지막에 진짜 원인과 결정적 근거 2건을 고르면 된다. 등급은 S·A·B·C. 모든 이야기는 픽션이지만, 문장의 모순은 진짜다.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>4</b><span>에피소드</span></div>
+          <div class="stat"><b>32</b><span>리뷰 카드</span></div>
+          <div class="stat"><b>4</b><span>엔딩 카드</span></div>
+          <div class="stat"><b>S–C</b><span>추리 등급</span></div>
+        </div>
+      </div>
+      <aside class="editor-note" aria-label="편집자의 말">
+        <p class="kicker">편집자의 말</p>
+        <p class="en-quote">“닫힌 가게의 마지막 리뷰는, 그 가게가 왜 문을 닫았는지에 대한 가장 긴 자백이다.”</p>
+        <p class="en-by">— 마지막 리뷰 편집부</p>
+      </aside>
+    </div>
+
+    <section class="sec" aria-labelledby="epHead">
+      <div class="sec-head">
+        <h2 id="epHead">수록 에피소드</h2>
+        <p>사건 파일을 열고, 리뷰를 시간순으로 읽으세요.</p>
+      </div>
+      <div id="epGrid" class="ep-grid"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="endingHead">
+      <div class="sec-head">
+        <h2 id="endingHead">엔딩 도감</h2>
+        <p>에피소드를 해결하면 엔딩 카드가 한 장씩 모입니다. 등급은 고른 근거의 정확도로 정해집니다.</p>
+      </div>
+      <div id="endingGrid" class="ending-grid"></div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="foot-grid">
+        <div>
+          <span class="foot-label">면책</span>
+          <p>이 잡지에 등장하는 가게·앱·브랜드·인물·사건은 모두 가상의 픽션입니다. 실존하는 상표·인물·단체와는 아무 관련이 없습니다.</p>
+        </div>
+        <div>
+          <span class="foot-label">기록</span>
+          <p>진행 기록과 엔딩 도감은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다. (저장 키: last-review.v1)</p>
+        </div>
+        <div>
+          <button id="resetRecords" class="reset-btn" type="button">기록 지우기</button>
+          <p class="copy-credit">© 2026 Last Review · 전부 가상의 이야기입니다.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ═════════════ CASE ═════════════ -->
+<section id="view-case" class="view" hidden>
+  <div class="case-bar">
+    <div class="wrap case-bar-in">
+      <button id="backHome" class="link-btn" type="button">← 목차</button>
+      <span class="case-bar-issue">LAST REVIEW · VOL. 01</span>
+      <div class="case-bar-right">
+        <span id="pinSummary" class="pin-summary">핀 0개</span>
+        <button id="openDeductTop" class="btn btn-wine btn-sm" type="button">최종 추리</button>
+      </div>
+    </div>
+  </div>
+  <main class="wrap case-wrap">
+    <header class="case-head">
+      <p class="kicker" id="caseKicker">사건 파일 · EP. 01</p>
+      <h1 class="case-title" id="caseTitle"></h1>
+      <p class="case-meta" id="caseMeta"></p>
+      <div class="brief">
+        <h2 class="brief-label">사건 브리핑</h2>
+        <p id="caseBriefing"></p>
+      </div>
+    </header>
+    <div class="case-grid">
+      <section class="reviews-col" aria-label="리뷰 목록">
+        <div class="rev-head">
+          <h2>리뷰 <span id="revCount">0</span>장 · 시간순</h2>
+          <p>모순이 보이는 리뷰에 핀을 꽂아 두고, 마지막에 근거 2건을 고르세요.</p>
+        </div>
+        <div id="reviewList"></div>
+      </section>
+      <aside class="note-col" aria-label="추리 노트">
+        <div class="note-card">
+          <p class="kicker">추리 노트</p>
+          <h2 class="note-q" id="noteQ"></h2>
+          <div class="note-pins">
+            <h3>꽂아 둔 핀 <span id="pinCount">0</span></h3>
+            <ul id="pinList"></ul>
+          </div>
+          <button id="openDeductSide" class="btn btn-wine btn-block" type="button">최종 추리 제출하기</button>
+          <p class="note-legend">등급 규칙 — 핵심 근거 2건 <b>S</b> · 핵심 1 + 보조 1 <b>A</b> · 그 외 정답 <b>B</b> · 원인 오답 <b>C</b></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</section>
+
+<!-- ═════════════ ENDING ═════════════ -->
+<section id="view-ending" class="view" hidden>
+  <div class="wrap ending-wrap">
+    <p class="kicker" id="endingKicker">사건 해결 · EP. 01</p>
+    <div class="ending-hero">
+      <div class="seal-big" id="endingSeal" aria-hidden="true"><span>추리 등급</span><b>S</b></div>
+      <div>
+        <h1 class="ending-title" id="endingTitle"></h1>
+        <p class="ending-meta" id="endingMeta"></p>
+        <p class="ending-gradenote" id="endingNote"></p>
+      </div>
+    </div>
+
+    <section class="ending-block">
+      <h2 class="sec-label">당신이 밝힌 원인</h2>
+      <p class="cause-answer" id="endingCause"></p>
+    </section>
+
+    <section class="ending-block">
+      <h2 class="sec-label">당신이 고른 근거 <span class="minor" id="endingEvCount"></span></h2>
+      <div class="picked-grid" id="endingEvidence"></div>
+    </section>
+
+    <section class="ending-block">
+      <h2 class="sec-label">해설 · 그날의 타임라인</h2>
+      <ol class="timeline" id="endingTimeline"></ol>
+    </section>
+
+    <section class="ending-card" aria-label="수집한 엔딩 카드">
+      <p class="kicker" id="endingCardKicker">엔딩 도감</p>
+      <h2 class="ending-name" id="endingCardTitle"></h2>
+      <p class="ending-epilogue" id="endingCardEpilogue"></p>
+    </section>
+
+    <p class="ending-stats" id="endingStats"></p>
+    <div class="ending-actions">
+      <button id="copyResult" class="btn btn-wine" type="button">결과 텍스트 복사</button>
+      <button id="toHome" class="btn btn-ghost" type="button">목차로</button>
+      <button id="nextEp" class="btn btn-ghost" type="button">다음 에피소드 →</button>
+    </div>
+    <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+    <p class="en-by" style="margin-top:34px">모든 가게·앱·인물은 가상의 픽션입니다. · 기록은 이 브라우저에만 저장됩니다.</p>
+  </div>
+</section>
+
+<!-- ═════════════ DEDUCTION MODAL ═════════════ -->
+<div id="deduct" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="deductTitle">
+    <header class="sheet-head">
+      <div>
+        <p class="kicker" id="deductKicker">최종 추리</p>
+        <h2 id="deductTitle"></h2>
+      </div>
+      <button class="sheet-close" id="deductClose" type="button" aria-label="최종 추리 닫기">✕</button>
+    </header>
+    <div class="sheet-body">
+      <section class="deduct-step">
+        <h3 class="step-title"><span class="step-no">1</span>진짜 원인을 하나 고르세요</h3>
+        <div id="causeOpts" class="cause-opts" role="radiogroup" aria-label="진짜 원인"></div>
+      </section>
+      <section class="deduct-step">
+        <h3 class="step-title"><span class="step-no">2</span>핵심 근거 리뷰 2건을 고르세요 <span id="evCount" class="ev-count">0 / 2</span></h3>
+        <p class="step-hint" id="evHint">핀을 꽂아 둔 리뷰에는 ‘핀 꽂음’ 표시가 붙습니다. 근거는 2건까지 고를 수 있어요.</p>
+        <div id="evList" class="ev-list"></div>
+      </section>
+      <div id="deductFeedback" class="feedback" role="alert" hidden></div>
+    </div>
+    <footer class="sheet-foot">
+      <p class="foot-note">원인이 틀리면 C등급 · 해설을 본 뒤 다시 추리할 수 있어요.</p>
+      <div class="foot-btns">
+        <button id="deductCancel" class="btn btn-ghost" type="button">닫기</button>
+        <button id="deductSubmit" class="btn btn-wine" type="button" disabled>이 추리로 제출하기</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<noscript><div class="wrap" style="padding:40px 0"><p>이 게임은 자바스크립트가 필요합니다.</p></div></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ────────────────────────────────────────────────────────────
+   에피소드 데이터 · 모든 가게·앱·브랜드·인물은 가상의 픽션입니다.
+   weight: key(핵심 근거=2점) · support(보조 근거=1점) · noise(약한 근거=0점)
+   ──────────────────────────────────────────────────────────── */
+var EPISODES = [
+  {
+    id:'ep1', no:'01', title:'새벽 4시의 별점 1점',
+    venue:'한밤 로스터스', kind:'24시간 카페 · 은행나무골 12번길', period:'2026.11.02 – 11.10', trend:'별점 4.8 → 2.1',
+    replyLabel:'사장님 답글',
+    summary:'3주 만에 별점 4.8 → 2.1. 1점 리뷰 5건 가운데 4건이 새벽 4시 무렵에 달렸다. 카페는 마지막 영업 다음 날 문을 닫았다.',
+    briefing:'은행나무골에서 3년간 밤을 지켜 온 24시간 카페. 새벽 4시마다 1점 리뷰가 하나씩 올라왔고, 사장은 매번 정중하게 답글만 달았다. 마지막 1점 리뷰가 올라온 이틀 뒤, 카페는 불을 껐다. 리뷰 8장을 시간순으로 읽고, 별점 테러의 진짜 원인을 밝혀라.',
+    question:'새벽 4시 1점 리뷰의 진짜 원인은?',
+    options:[
+      {id:'a', text:'사장이 폐업 명분을 만들려고 직접 쓴 자작 리뷰였다'},
+      {id:'b', text:'맞은편 경쟁 카페가 별점 대행에 의뢰한 조작 리뷰였다'},
+      {id:'c', text:'사장이 새벽마다 매장을 비운 운영 소홀이다'},
+      {id:'d', text:'해킹된 야간 알바생 계정으로 올린 보복 리뷰였다'}
+    ],
+    correct:'b',
+    wrongFeedback:{
+      a:'자작이라면 왜 세 개의 서로 다른 계정에 같은 카드(끝자리 0917)의 영수증이 나뉘어 찍혀 있겠는가. 사장은 그 시간에 2층 창고와 계산대를 오갔고, 로스팅 기록은 매일 04:00을 찍고 있다. 자작은 한 사람, 한 계정의 냄새가 난다.',
+      c:'카운터를 비웠다는 건 1점 리뷰들의 주장일 뿐이다. 전 알바생의 증언과 매일 04:00–04:20의 로스팅 기록은 사장이 그 시간에 가게 안에 있었다는 걸 보여 준다. 오히려 ‘문이 잠겨 있었다’는 리뷰에 04:00 승인 영수증이 붙어 있다.',
+      d:'야간 알바생은 애초에 없었다. 사장 혼자 24시간을 돌렸고, 1점 리뷰들의 사진마다 등장하는 건 알바생의 계정이 아니라 한 장의 전표다. 세 계정이 같은 카드 한 장을 쓰고 있다.'
+    },
+    reviews:[
+      {id:'r1', author:'단골 3년차', stars:1, when:'2026.11.02 23:41', weight:'noise',
+       body:'자몽 에이드가 너무 썼어요. 원두 한 잔 더 달라고 했더니 ‘추가는 별도예요’라는 말만 반복하더군요. 3년 다녔는데 좀 서운했어요.',
+       reply:'자몽이 덜 익은 걸 썼습니다. 다음에 오시면 바꿔 드릴게요. 원두 추가도 말씀만 하시면 언제든 드립니다. — 사장 정하람', badges:[]},
+      {id:'r2', author:'불면증 직장인', stars:1, when:'2026.11.03 04:02', weight:'key',
+       body:'새벽 4시에 갔더니 카운터에 아무도 없었어요. 10분을 서 있었는데 커피가 식어 있었습니다. 24시간이라고 해 놓고 이게 뭔가요.',
+       reply:'그 시각엔 2층 원두 창고에서 다음 날 쓸 원두를 나르고 있었습니다. 부재중이라 죄송합니다. — 사장 정하람',
+       badges:[{label:'영수증 사진', detail:'결제 시각 04:00 · 카드 끝자리 0917'}]},
+      {id:'r3', author:'새벽 산책자', stars:1, when:'2026.11.04 04:00', weight:'support',
+       body:'새벽 4시 창가 자리에 앉았는데 직원이 인사도 없이 제 옆을 지나갔어요. 없어서 못 본 게 아니라, 있는데 모르는 척하더라고요.',
+       reply:null,
+       badges:[{label:'창가 자리 사진', detail:'테이블 위 전표 · 카드 끝자리 0917'}]},
+      {id:'r4', author:'동네주민', stars:2, when:'2026.11.04 07:52', weight:'support',
+       body:'산책하다 봤는데 그날 새벽 4시엔 안쪽 창문 블라인드가 모두 내려져 있었어요. 불은 켜져 있었지만 창가에 앉은 사람은 없어 보였습니다. 맞은편 데이브레이크는 그 시간엔 늘 불이 꺼져 있던데요.',
+       reply:null, badges:[]},
+      {id:'r5', author:'자취생 민수', stars:1, when:'2026.11.05 04:03', weight:'support',
+       body:'4시에 갔더니 카운터 위에 영수증 한 장만 덩그러니 있고 사람이 없더라고요. 커피는커녕 말도 못 걸었어요.',
+       reply:'그날도 계산대를 비운 적은 없습니다. 답글이 늦어 죄송합니다. — 사장 정하람',
+       badges:[{label:'카운터 사진', detail:'계산대에 놓인 전표 · 카드 끝자리 0917'}]},
+      {id:'r6', author:'한밤 로스터스 전 알바생', stars:4, when:'2026.11.06 13:20', weight:'support',
+       body:'6개월 일한 사람으로서 남깁니다. 사장님은 매일 새벽 4시에 2층 원두 창고에서 아침용 원두를 옮기셨어요. 1층 계산대를 비우신 적은 한 번도 없었고, 그 시간마다 로스팅 기록을 남기셨습니다.',
+       reply:'기억해 줘서 고맙습니다. — 사장 정하람',
+       badges:[{label:'로스팅 기록', detail:'11.03–11.09 매일 04:00–04:20 · 1인 작업'}]},
+      {id:'r7', author:'데이브레이크 지원자', stars:2, when:'2026.11.07 18:05', weight:'key',
+       body:'맞은편 데이브레이크 커피가 ‘새벽 단기 아르바이트’ 공고를 냈어요. 업무가 매장 관리가 아니라 ‘지정 매장 리뷰 작성(계정 3개, 새벽 4시)’이라고 적혀 있었어요. 지정 매장은 한밤 로스터스였고요. 저는 무서워서 지원하지 않았습니다.',
+       reply:null,
+       badges:[{label:'공고 캡처', detail:'‘지정 매장 리뷰 작성 · 계정 3개 · 04:00’'}]},
+      {id:'r8', author:'불면증 직장인', stars:1, when:'2026.11.08 04:00', weight:'support',
+       body:'또 4시에 갔어요. 또 비었어요. 이번엔 문까지 잠겨 있더군요. 다른 데 가야겠습니다.',
+       reply:'11월 8일 새벽 4시에 문을 잠근 적은 없습니다. 기록을 확인해 주세요. — 사장 정하람',
+       badges:[{label:'영수증 사진', detail:'결제 시각 04:00 · 승인 완료 · 카드 끝자리 0917'}]}
+    ],
+    timeline:[
+      {when:'10.28', title:'맞은편에 새 가게', text:'은행나무골 12번길 맞은편 1층에 「데이브레이크 커피」가 문을 열었다. 영업시간은 오후 6시부터 새벽 2시까지.'},
+      {when:'11.02 23:41', title:'진짜 불만 한 건', text:'단골 3년차의 자몽 에이드 불만. 사장 정하람은 바로 정중한 답글을 달았다. 이 무렵 한밤 로스터스의 별점은 4.8이었다.'},
+      {when:'11.03 04:00', title:'카드 한 장', text:'첫 1점 리뷰가 새벽 4시에 올라왔다. 첨부된 영수증의 결제 시각은 04:00, 카드 끝자리는 0917.'},
+      {when:'11.04 – 11.05', title:'계정 셋, 카드 하나', text:'「새벽 산책자」의 창가 사진에도, 「자취생 민수」의 카운터 사진에도 같은 전표가 찍혀 있었다. 카드 끝자리 0917. 서로 다른 세 계정이 같은 카드 한 장으로 움직였다.'},
+      {when:'11.06', title:'사장은 자리를 비운 적이 없다', text:'전 알바생의 증언과 로스팅 기록은 매일 04:00–04:20 사장이 2층 창고와 계산대를 오갔다는 걸 보여 준다. ‘카운터에 아무도 없었다’는 1점 리뷰들의 문장이 무너지는 지점.'},
+      {when:'11.07 18:05', title:'별점 대행 공고', text:'데이브레이크 커피의 ‘새벽 단기 알바’ 공고. 업무는 ‘지정 매장 리뷰 작성(계정 3개, 새벽 4시)’. 지정 매장은 한밤 로스터스였다.'},
+      {when:'11.08 04:00', title:'문이 잠겼다는 리뷰의 모순', text:'같은 리뷰에 결제 시각 04:00 · 승인 완료 영수증이 붙어 있다. 문이 잠겨 있었다면 승인은 어떻게 됐을까.'},
+      {when:'11.09 – 11.10', title:'2.1점, 그리고 폐업', text:'별점은 2.1까지 내려갔고 예약 손님 12팀이 취소를 걸었다. 11월 10일, 사장은 ‘더는 버틸 수 없다’는 짧은 공지를 올렸다.'},
+      {when:'11.12', title:'현수막', text:'데이브레이크 커피가 ‘24시간 영업 전환’ 현수막을 내걸었다.'}
+    ],
+    ending:{ id:'ending-ep1', title:'새벽 4시의 빈 계산대',
+      epilogue:'한밤 로스터스는 문을 닫았지만, 리뷰 창에는 지금도 ‘카운터에 아무도 없었어요’라는 문장이 남아 있다. 같은 카드로, 같은 시각에, 세 번. 별점이 아니라 시계를 의심했어야 했다.' },
+    solveLine:'맞은편 「데이브레이크 커피」가 별점 대행에게 의뢰해 계정 3개·카드 한 장으로 새벽 4시마다 1점 리뷰를 올렸고, 카페는 별점 2.1로 무너져 문을 닫았다.'
+  },
+
+  {
+    id:'ep2', no:'02', title:'만점 앱이 하루아침에 사라진 이유',
+    venue:'동전지갑', kind:'1인 개발 가계부 앱 · 스토어 별점 4.9', period:'2026.11.18 – 12.01', trend:'별점 4.9 (리뷰 2,340개) → 삭제',
+    replyLabel:'개발자 답글',
+    summary:'리뷰 2,340개, 별점 4.9. 광고 한 줄 없던 가계부 앱이 ‘중요한 안내’ 한 줄만 남기고 12월 1일 0시 스토어에서 사라졌다.',
+    briefing:'1인 개발자 ‘지오’가 3년간 만든 가계부 앱 「동전지갑」. 별점 4.9는 그가 광고를 거절하고 버그를 하나씩 고쳐 온 기록이었다. 그런데 11월 마지막 주, 앱 공지에 ‘중요한 안내’가 떴고 12월 1일 0시 앱은 흔적도 없이 내려갔다. 마지막 2주간의 리뷰 8장을 시간순으로 읽고, 만점 앱이 사라진 진짜 이유를 밝혀라.',
+    question:'만점 앱 「동전지갑」이 사라진 진짜 이유는?',
+    options:[
+      {id:'a', text:'광고 없는 1인 서버를 감당하지 못해 운영을 접었다'},
+      {id:'b', text:'이용약관 변경이 문제가 돼 스토어가 앱을 강제로 내렸다'},
+      {id:'c', text:'반올림 버그가 사용자 기록을 망가뜨려 복구할 수 없게 됐다'},
+      {id:'d', text:'대형 핀테크의 인수가 거래 내역 판매를 조건으로 걸어, 개발자가 스스로 문을 닫았다'}
+    ],
+    correct:'d',
+    wrongFeedback:{
+      a:'후원 41명, 한 달 4만 원 남짓. 넉넉진 않았지만 지오는 3년을 그렇게 버텼다. 그를 멈춰 세운 건 청구서가 아니라 ‘팔지 않으면 안 되는 조건’이었다. 공지의 첫 줄은 ‘인수 협의 결렬’이었다.',
+      b:'스토어가 내린 앱은 ‘개발자 요청에 의한 삭제’로 표시된다. 게다가 약관 변경은 스토어가 아니라 앱 안에서 일어났고, 하루 만에 조용히 원래 문구로 돌아갔다.',
+      c:'버그 신고는 딱 한 건이었고, 지오는 바로 ‘다음 버전에서 고치겠다’고 답했다. 잔액 -0원 표시는 사용자 기록을 건드리지 않는 표시 문제였다. 그 뒤로 데이터가 날아갔다는 리뷰는 하나도 없다.'
+    },
+    reviews:[
+      {id:'r1', author:'월급날의 기적', stars:5, when:'2026.11.18 08:12', weight:'noise',
+       body:'앱 켜고 첫 달에 42만 원 모았어요. 광고가 한 줄도 없어서 더 좋습니다. 개발자님 진짜 고맙습니다.',
+       reply:'42만 원이면 큰일 하셨네요! 고맙습니다. — 지오', badges:[]},
+      {id:'r2', author:'회계사 지망생', stars:1, when:'2026.11.22 02:41', weight:'noise',
+       body:'버그가 하나 있어요. 3,000원 커피를 빼면 잔액이 -0원으로 표시돼요. 소수점 반올림 문제 같아요. 아직 별점은 1점이지만 고쳐 주시면 바꿀게요.',
+       reply:'확인했습니다. 다음 버전에서 고칠게요. 늦은 밤에 신고 남겨 주셔서 고맙습니다. — 지오',
+       badges:[{label:'스크린샷', detail:'잔액 표시 ‘-0원’'}]},
+      {id:'r3', author:'지오 팬클럽 1호', stars:5, when:'2026.11.27 19:44', weight:'support',
+       body:'앱 공지에 ‘이번 주 안에 중요한 안내’가 올라온다던데… 설마 하는 마음이에요. 무슨 일이 있어도 기다릴게요.',
+       reply:'걱정 끼쳐 드려 죄송합니다. 곧 자세히 말씀드릴게요. — 지오', badges:[]},
+      {id:'r4', author:'꼼꼼한 약관', stars:2, when:'2026.11.28 08:30', weight:'support',
+       body:'어제 밤 앱을 켰더니 이용약관 동의 창이 떴어요. 제3조가 ‘제휴사에 거래 내역 제공’으로 바뀌어 있었어요. 이상해서 동의를 안 눌렀는데 오늘 다시 보니 원래 문구로 돌아가 있더라고요. 캡처는 남겨 뒀습니다.',
+       reply:null,
+       badges:[{label:'약관 변경 캡처', detail:'제3조 ‘제휴사에 거래 내역 제공’ (11.27 밤 → 11.28 원복)'}]},
+      {id:'r5', author:'동전지갑 3년차', stars:5, when:'2026.11.29 21:02', weight:'noise',
+       body:'3년 동안 1,200만 원 모았어요. 이 앱이 없었으면 전 매달 그냥 다 썼을 거예요. 앱 공지의 ‘중요한 안내’가 아직 열리지 않아서 불안하네요. 아무 일도 아니길.',
+       reply:null, badges:[]},
+      {id:'r6', author:'모아핀테크 면접자', stars:1, when:'2026.11.30 14:20', weight:'key',
+       body:'오늘 모아핀테크 데이터팀 면접을 봤습니다. 면접관이 ‘동전지갑 인수 후 사용자 거래 내역을 제휴 대출사에 넘기는 작업’부터 맡게 된다고 설명했어요. 면접이 끝나고 나오니 그 채용 공고는 이미 내려가 있었습니다.',
+       reply:null,
+       badges:[{label:'면접 일정 캡처', detail:'11.30 14:00 · 모아핀테크 데이터팀'}]},
+      {id:'r7', author:'지오 팬클럽 1호', stars:5, when:'2026.11.30 23:52', weight:'key',
+       body:'공지 읽었어요. 팔지 않으셨군요. 그게 맞아요. 다음에 또 만들어 주세요. 기다릴게요.',
+       reply:'고맙습니다. 12월 1일 0시에 앱을 내립니다. 약속은 지켰습니다. — 지오',
+       badges:[{label:'개발자 공지 캡처', detail:'‘인수 협의 결렬 — 거래 내역 판매 불가. 12월 1일 0시 서비스 종료’'}]},
+      {id:'r8', author:'월급날의 기적', stars:5, when:'2026.12.01 00:03', weight:'noise',
+       body:'업데이트 목록에서 사라졌어요. 별점 4.9 그대로 사라지는 건 처음 봅니다. 고생하셨어요, 지오 님.',
+       reply:null, badges:[]}
+    ],
+    timeline:[
+      {when:'11.18 – 11.29', title:'별점 4.9의 3년', text:'광고 없는 가계부 앱 「동전지갑」. 버그 신고에도 지오는 하루를 넘기지 않고 답했다. 사용자들은 그를 ‘지오 님’이라 불렀다.'},
+      {when:'11.27 낮', title:'‘중요한 안내’ 예고', text:'앱 공지에 곧 중요한 안내가 올라간다는 문구. 지오의 답글은 ‘곧 자세히 말씀드리겠다’뿐이었다.'},
+      {when:'11.27 밤', title:'약관 제3조가 바뀌다', text:'이용약관 제3조가 ‘제휴사에 거래 내역 제공’으로 조용히 바뀌었다. 인수 협의 과정에서 상대가 서버 권한을 쥔 사이의 일이었다.'},
+      {when:'11.28 아침', title:'하루 만에 원복', text:'「꼼꼼한 약관」이 동의를 미루자 약관은 원래 문구로 돌아왔다. 지오가 협의를 깨고 손을 뗀 흔적이었다.'},
+      {when:'11.30 14:00', title:'면접에서 들린 조건', text:'모아핀테크 면접자의 리뷰: 인수 후 ‘거래 내역을 제휴 대출사에 넘기는 일’. 면접이 끝나자 공고가 내려갔다.'},
+      {when:'11.30 밤', title:'팔지 않았습니다', text:'지오의 공지: ‘인수 협의 결렬. 이 앱은 사용자의 소비 기록을 팔지 않습니다. 12월 1일 0시에 닫습니다.’'},
+      {when:'12.01 00:00', title:'별점 4.9 그대로 사라지다', text:'앱은 개발자 요청으로 스토어에서 내려갔다. 별점과 리뷰는 흔적처럼 남았다.'},
+      {when:'12.14', title:'비슷한 얼굴', text:'모아핀테크가 광고를 붙인 가계부 앱 「모아 머니로그」를 출시했다. 별점은 3.8에서 멈췄다.'}
+    ],
+    ending:{ id:'ending-ep2', title:'팔지 않은 장부',
+      epilogue:'동전지갑은 만점에 가까운 별점을 그대로 두고 사라졌다. 소비 기록을 팔지 않은 대가로 개발자는 앱을 잃었지만, 2,340개의 별점은 그가 누구였는지 끝내 말해 주고 있다.' },
+    solveLine:'모아핀테크가 인수 뒤 거래 내역을 제휴 대출사에 넘기는 조건을 걸자, 개발자 지오가 협의를 깨고 12월 1일 0시 스스로 앱을 내렸다.'
+  },
+
+  {
+    id:'ep3', no:'03', title:'닫힌 사진관의 예약 리뷰',
+    venue:'은빛 사진관', kind:'동네 사진관 · 삼나무길 7', period:'2026.12.03 – 12.21', trend:'32년 · 매주 목요일 휴무',
+    replyLabel:'사장님 답글',
+    summary:'1994년부터 삼나무길을 지킨 사진관. 12월 들어 ‘예약했는데 문이 잠겨 있었다’는 1점 리뷰만 세 번 달렸다. 12월 19일, 사진관은 32년 만에 셔터를 내렸다.',
+    briefing:'은빛 사진관은 매주 목요일이 정기 휴무다. 그런데 12월의 목요일마다, 예약을 받았다는 손님이 잠긴 문 앞에 서 있었다. 예약은 대체 누가, 무엇으로 받았을까. 사장 서동진의 마지막 달, 예약 리뷰 8장을 시간순으로 읽어라.',
+    question:'은빛 사진관이 셔터를 내린 진짜 원인은?',
+    options:[
+      {id:'a', text:'맞은편 사진관이 예약을 가로채 손님을 빼앗았다'},
+      {id:'b', text:'예약 플랫폼이 휴무일 설정을 유료 기능으로 바꿔, 무료 회원이던 사진관의 목요일이 ‘영업일’로 열렸다'},
+      {id:'c', text:'사장이 은퇴를 준비하며 예약을 방치했다'},
+      {id:'d', text:'예약 앱 서버 장애로 예약이 두 번씩 중복 접수됐다'}
+    ],
+    correct:'b',
+    wrongFeedback:{
+      a:'예약 확정 문자는 모두 ‘예약집’ 한 곳에서 나왔다. 맞은편 가게 이름은 어느 리뷰에도 없다. 손님을 가로챈 쪽은 다른 가게가 아니라, 사진관이 ‘영업 중’이라고 적어 둔 바로 그 앱이다.',
+      c:'사장은 12월 6일 답글에서 ‘목요일 예약은 받은 적이 없다’고 말한다. 그리고 12월 17일, 예약집에 전화해 목요일 칸을 내려 달라고 했다. 그는 문을 닫기 전까지 예약을 고치려 했다.',
+      d:'중복 접수는 없었다. 각 예약은 한 번씩, 정확히 목요일에 잡혀 있었다. 문제는 서버가 멈춘 게 아니라, 휴무일을 적어 둘 칸이 사라진 것이다.'
+    },
+    reviews:[
+      {id:'r1', author:'첫 상견례', stars:1, when:'2026.12.03 15:10', weight:'support',
+       body:'양가 부모님 모시고 첫 상견례 사진 예약했는데 20분을 기다렸어요. 문이 잠겨 있고 전화도 받지 않으시더군요. 예약 문자는 분명히 받았습니다.',
+       reply:null,
+       badges:[{label:'예약 확정 문자', detail:'12.03(목) 14:30 · 예약집 접수'}]},
+      {id:'r2', author:'증명사진 아재', stars:5, when:'2026.12.05 11:20', weight:'noise',
+       body:'그날 목요일 오후에 지나가다 봤는데 셔터가 내려져 있었습니다. 사장님이 30년 내리 매주 목요일은 쉬신다고 하셨죠. 저는 사진관에서 제일 오래된 단골입니다.',
+       reply:null, badges:[]},
+      {id:'r3', author:'수요일 단골', stars:2, when:'2026.12.06 10:15', weight:'key',
+       body:'화요일에 가서 ‘목요일에는 하시나요?’ 여쭤봤더니 ‘목요일은 쉬는 날’이라고 하셨어요. 그런데 앱에는 왜 목요일 예약 칸이 열려 있는지 모르겠습니다.',
+       reply:'저희는 1994년부터 매주 목요일이 정기 휴무입니다. 예약집에 목요일 예약 칸을 제가 연 적은 없습니다. 선생님 말씀 듣고 앱을 들여다보겠습니다. — 사장 서동진',
+       badges:[]},
+      {id:'r4', author:'앱 만드는 학생', stars:2, when:'2026.12.08 22:40', weight:'key',
+       body:'예약집 요금제 페이지를 보다가 이상한 걸 찾았어요. ‘휴무일·예약 불가일 설정’이 11월 개편으로 프로 플랜 전용이 됐더라고요. 무료 플랜은 영업일만 열 수 있게 바뀌었어요. 예전에 무료로 되던 기능입니다.',
+       reply:null,
+       badges:[{label:'요금제 안내 캡처', detail:'‘휴무일 설정 · 프로 플랜’ (11월 개편)'}]},
+      {id:'r5', author:'동호회 단체', stars:1, when:'2026.12.10 15:42', weight:'support',
+       body:'10명 단체 예약하고 또 헛걸음했어요. 이번에도 목요일입니다. 앱엔 ‘오늘 정상 영업’이라고 떠 있더군요. 성인 10명이 추운 데서 30분을 서 있었습니다.',
+       reply:'정말 죄송합니다. 앱 설정을 확인하는 중입니다. — 사장 서동진',
+       badges:[{label:'예약 확정 문자', detail:'12.10(목) 15:00 · 예약집 접수'}]},
+      {id:'r6', author:'환갑 가족사진', stars:1, when:'2026.12.12 11:40', weight:'support',
+       body:'전화로 물어보니 목요일은 휴무라서 앱 예약을 취소하라고 하셨어요. 궁금해서 예약집 고객센터에 물었더니 ‘무료 플랜으로 바뀌면서 휴무일 설정이 해제됐다’고 하더군요. 그런데 앱은 여전히 목요일이 ‘예약 가능’으로 떠 있었습니다.',
+       reply:null,
+       badges:[{label:'통화 메모', detail:'12.12 11:40 · 예약집 고객센터'}]},
+      {id:'r7', author:'세 번째 목요일', stars:1, when:'2026.12.17 16:05', weight:'noise',
+       body:'또 목요일이네요. 사진관 주인장님은 이제 지쳐 보이기까지 합니다. 이 가게는 예약을 받아 놓고 문을 안 여는 걸까요.',
+       reply:'오늘 예약집에 전화해서 목요일 칸을 내려 달라고 했습니다. 세 번이나 헛걸음하시게 해 정말 죄송합니다. — 사장 서동진',
+       badges:[{label:'예약 확정 문자', detail:'12.17(목) 15:30 · 예약집 접수'}]},
+      {id:'r8', author:'삼나무길 문구점', stars:5, when:'2026.12.21 09:30', weight:'support',
+       body:'30년 이웃으로 남깁니다. 어제(12.19) 사장님께서 사진관을 닫으셨어요. ‘앱에 휴무일을 적으려면 매달 돈을 내야 한대. 나는 이제 그런 걸 못 하겠다’고 하시더군요. 버그 하나 없던 사진관이었는데.',
+       reply:null,
+       badges:[{label:'폐업 안내문', detail:'‘32년간 감사했습니다. 12.19 문을 닫습니다’'}]}
+    ],
+    timeline:[
+      {when:'1994', title:'삼나무길 7번지', text:'서동진 사장이 은빛 사진관을 열었다. 매주 목요일은 쉬는 날이었다. 증명사진부터 환갑 가족사진까지, 32년.'},
+      {when:'2026.11', title:'요금제 개편', text:'예약 플랫폼 「예약집」이 ‘휴무일·예약 불가일 설정’을 프로 플랜 전용으로 옮겼다. 무료 플랜으로 남아 있던 은빛 사진관의 휴무일 설정이 해제되고, 목요일이 ‘예약 가능’으로 자동 표시되기 시작했다.'},
+      {when:'12.03 14:30', title:'첫 번째 목요일', text:'「첫 상견례」가 받은 예약 확정 문자는 12월 3일 목요일 14:30. 정문은 잠겨 있었다.'},
+      {when:'12.06 10:15', title:'사장의 첫 답글', text:'‘예약집에 목요일 예약 칸을 제가 연 적은 없습니다.’ 서 사장은 앱이 무엇을 하고 있는지 몰랐다. 그는 휴대폰보다 오래된 카메라를 다루는 사람이었다.'},
+      {when:'12.08 22:40', title:'요금제 페이지의 진실', text:'「앱 만드는 학생」의 캡처: 휴무일 설정은 이제 프로 플랜에만 있다. 무료 플랜은 영업일만 열 수 있다. 문제는 기능이 사라진 게 아니라, 그 사실을 아무도 알려 주지 않았다는 것.'},
+      {when:'12.10 15:00', title:'두 번째 목요일', text:'동호회 단체 10명. 앱에는 ‘오늘 정상 영업’이라고 적혀 있었다.'},
+      {when:'12.12 11:40', title:'고객센터의 대답', text:'‘무료 플랜으로 바뀌면서 휴무일 설정이 해제됐다.’ 사장은 전화로 목요일 칸을 내려 달라고 했지만, 답은 매달 돈을 내면 된다는 것이었다.'},
+      {when:'12.17 15:30', title:'세 번째 목요일', text:'마지막 헛걸음. 서 사장은 세 번의 실례를 견디지 못했다.'},
+      {when:'12.19', title:'32년 만의 셔터', text:'은빛 사진관이 문을 닫았다. 이웃 문구점 주인이 남긴 마지막 리뷰가 그날의 마지막 기록이 됐다.'}
+    ],
+    ending:{ id:'ending-ep3', title:'목요일의 셔터',
+      epilogue:'32년 동안 목요일은 쉬는 날이었다. 어느 11월, 앱이 그 날을 잊었다. 사진관은 그 앱을 고칠 만큼 돈이 많지 않았다. 리뷰 세 장에 흠집 난 32년은, 아무도 되돌려 주지 않는다.' },
+    solveLine:'예약 플랫폼 「예약집」의 11월 요금제 개편으로 무료 회원이던 은빛 사진관의 휴무일 설정이 해제돼, 목요일 예약이 자동으로 열렸고 사장은 유료 기능 없이는 고칠 수 없어 문을 닫았다.'
+  },
+
+  {
+    id:'ep4', no:'04', title:'보관소가 문을 닫은 날',
+    venue:'마지막 리뷰 보관소', kind:'1인 운영 리뷰 아카이브 · 2024–2026', period:'2026.12.20 – 12.28', trend:'운영 2년 · 12.28 폐관',
+    replyLabel:'운영자 답글',
+    summary:'사라진 가게와 앱의 마지막 리뷰만 모아 두던 보관소. 12월 28일 ‘보관소를 닫습니다’라는 공지가 올라왔다. 방명록 8장이 그 진짜 이유를 말해 준다.',
+    briefing:'이 게임의 리뷰들을 모아 온 곳이 바로 「마지막 리뷰 보관소」다. 운영자는 ‘한결’ 한 사람. 후원은 넉넉지 않았고, 서버 청구서는 매달 나왔다. 그런데 12월 28일, 보관소는 스스로 문을 닫았다. 방명록 8장을 읽고, ‘닫음’의 진짜 의미를 밝혀라.',
+    question:'보관소가 문을 닫은 진짜 이유는?',
+    options:[
+      {id:'a', text:'후원이 서버비를 못 따라가 결국 감당하지 못했다'},
+      {id:'b', text:'리뷰 원작자들과의 저작권 분쟁으로 내려야 했다'},
+      {id:'c', text:'시립 도서관 ‘지역 기록 자료실’이 아카이브 전체를 정식 이관받아, 임시 보관소가 할 일을 마쳤다'},
+      {id:'d', text:'운영자가 다른 일자리를 구해 방치하기로 했다'}
+    ],
+    correct:'c',
+    wrongFeedback:{
+      a:'후원 41명, 한 달 4만 원. 넉넉진 않았지만 보관소는 2년을 그렇게 버텼다. 그리고 마지막 공지의 첫 줄은 ‘사라지는 건 없습니다’였다. 돈이 떨어져 닫는 곳은 그렇게 말하지 않는다.',
+      b:'저작권을 문제 삼은 사람은 아무도 없었다. 광고 제안을 거절한 리뷰는 있어도 리뷰를 내리라는 요구는 없었고, 마지막 공지는 ‘모든 기록은 도서관에서 영구히 볼 수 있다’고 말한다.',
+      d:'한결은 마지막 공지에도 새 주소를 첫 줄에 적어 두었고, 공지를 못 본 구독자에게는 도서관 검색창을 알려 주는 답글까지 남겼다. 방치하는 사람은 새 주소를 남기지 않는다.'
+    },
+    reviews:[
+      {id:'r1', author:'구독 1호', stars:5, when:'2026.12.20 18:10', weight:'noise',
+       body:'여기 덕분에 사라진 빵집 사진이 지금도 남아 있어요. 광고 한 줄 없는 게 너무 좋습니다.',
+       reply:null, badges:[]},
+      {id:'r2', author:'서버 엔지니어', stars:2, when:'2026.12.22 13:05', weight:'noise',
+       body:'혼자 굴리는 사이트 치곤 잘 버티네요. 트래픽 보면 서버비가 달에 12만 원쯤 나올 텐데 후원은 4만 원 남짓. 언제까지 갈 수 있을지 걱정됩니다.',
+       reply:'걱정해 주셔서 고맙습니다. 아직은 괜찮습니다. — 한결',
+       badges:[{label:'후원 현황', detail:'12월 후원 41명 · 4만 1,000원 / 서버비 12만 원'}]},
+      {id:'r3', author:'동네 도서관 사서', stars:5, when:'2026.12.24 10:20', weight:'support',
+       body:'시립 도서관 ‘지역 기록 자료실’ 담당입니다. 보관소의 원본 목록을 보고 소장 자료로 정식 이관이 가능한지 문의드렸어요. 좋은 소식이 있을지도 모르겠습니다.',
+       reply:'메일 잘 받았습니다. 이야기 나눠 봐요. — 한결',
+       badges:[{label:'문의 메일', detail:'12.24 · 시립 도서관 지역 기록 자료실'}]},
+      {id:'r4', author:'광고 제안자', stars:3, when:'2026.12.25 17:45', weight:'support',
+       body:'제가 광고를 붙이자고 제안했습니다. 운영자가 ‘광고 없는 게 이 보관소의 원칙’이라며 거절했어요. 돈이 없어서 닫는 거라면 그 제안은 받았어야 하는 것 아닌가요? 궁금해서 남깁니다.',
+       reply:'원칙을 바꿔서까지 살리고 싶진 않았어요. 고맙습니다. — 한결', badges:[]},
+      {id:'r5', author:'빵집 사장님', stars:5, when:'2026.12.26 09:15', weight:'support',
+       body:'우리 가게가 석 달 전에 문을 닫았는데, 마지막 리뷰와 답글을 이곳이 전부 받아 적어 두었어요. 이제 다시 볼 수 있다는 게 얼마나 큰 일인지 모릅니다.',
+       reply:null, badges:[]},
+      {id:'r6', author:'동네 도서관 사서', stars:5, when:'2026.12.28 09:02', weight:'key',
+       body:'이관이 결정됐어요! 시립 도서관 ‘지역 기록 자료실’이 보관소의 모든 목록과 메타데이터를 정식 소장 자료로 받습니다. 12월 28일 오전 이관 완료. 이제 이 보관소는 ‘임시 창고’였던 게 증명된 거예요.',
+       reply:'자세한 일정은 공지에 적겠습니다. 정말 고맙습니다. — 한결',
+       badges:[{label:'이관 확인서', detail:'12.28 · 시립 도서관 지역 기록 자료실 · 소장 자료 등록'}]},
+      {id:'r7', author:'한결', stars:5, when:'2026.12.28 11:30', weight:'key',
+       body:'보관소를 닫습니다. 사라지는 건 없습니다. 모든 기록은 시립 도서관 ‘지역 기록 자료실’에서 영구히 볼 수 있습니다. 새 주소는 공지 첫 줄에 있습니다. 2년 동안 함께해 주셔서 고맙습니다.',
+       reply:null,
+       badges:[{label:'운영자 공지', detail:'‘보관소를 닫습니다 — 기록은 사라지지 않습니다. 새 주소는 첫 줄에’'}]},
+      {id:'r8', author:'성급한 구독자', stars:1, when:'2026.12.28 12:00', weight:'noise',
+       body:'갑자기 닫는다니요? 새 주소도 안 알려 주시고 이게 뭐예요. 2년을 믿었는데.',
+       reply:'공지 첫 줄에 새 주소가 있습니다. 도서관 자료실 검색창에 ‘마지막 리뷰 보관소’를 쳐 보세요. — 한결', badges:[]}
+    ],
+    timeline:[
+      {when:'2024', title:'임시 창고의 시작', text:'한결이 개인 저장소로 「마지막 리뷰 보관소」를 열었다. 사라지는 가게와 앱의 마지막 리뷰를 근거와 함께 남기는 일. 광고는 두지 않았다.'},
+      {when:'12.22', title:'서버 청구서', text:'후원 41명, 4만 1,000원. 서버비 12만 원. 보관소는 늘 적자였지만, 한결은 ‘아직은 괜찮다’고 답했다.'},
+      {when:'12.24', title:'사서의 메일', text:'시립 도서관 ‘지역 기록 자료실’이 보관소 목록을 정식 소장 자료로 받을 수 있는지 문의했다.'},
+      {when:'12.25', title:'광고의 거절', text:'광고 제안을 한결은 ‘광고 없는 게 원칙’이라며 거절했다. 돈을 받을 길은 스스로 닫았지만, 기록을 팔지 않는다는 원칙은 두 번째 에피소드의 지오와 같았다.'},
+      {when:'12.28 09:02', title:'이관 완료', text:'보관소의 모든 목록과 메타데이터가 시립 도서관 소장 자료로 등록됐다.'},
+      {when:'12.28 11:30', title:'‘닫습니다’의 의미', text:'한결의 공지: ‘보관소를 닫습니다. 사라지는 건 없습니다. 새 주소는 공지 첫 줄에 있습니다.’ 닫힌 것은 임시 창고였고, 기록은 영구 보관으로 옮겨졌다.'},
+      {when:'12.28 12:00', title:'성급한 1점', text:'공지를 끝까지 읽지 않은 구독자의 1점. 한결은 새 주소 대신 도서관 검색창을 알려 주는 답글을 남겼다.'}
+    ],
+    ending:{ id:'ending-ep4', title:'임시 창고의 마지막 날',
+      epilogue:'사라진 가게들의 마지막 리뷰는 이제 시립 도서관 지역 기록 자료실에 있다. 「마지막 리뷰 보관소」는 목록을 다 넘기고 불을 껐다. 닫힌 것은 창고였고, 남은 것은 기록이다.' },
+    solveLine:'보관소는 돈이 떨어져 닫은 게 아니라 시립 도서관 ‘지역 기록 자료실’에 모든 기록을 정식 이관하고 임시 창고를 스스로 닫은 것이었다.'
+  }
+];
+
+/* ─────────────── state & storage ─────────────── */
+var STORE_KEY = 'last-review.v1';
+var RANK = {C:1, B:2, A:3, S:4};
+var WEIGHT_PT = {key:2, support:1, noise:0};
+var WEIGHT_LABEL = {key:'핵심 근거', support:'보조 근거', noise:'약한 근거'};
+var WEEK = ['일','월','화','수','목','금','토'];
+var PIN_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M9 3h6l-1 6 4 4v2H6v-2l4-4-1-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+var store = loadStore();
+var cur = { epId:null };
+var selectedCause = null;
+var selectedEv = [];
+var lastResult = null;
+var armedReset = false;
+
+function $(sel, root){ return (root || document).querySelector(sel); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function getEp(id){
+  for(var i=0;i<EPISODES.length;i++){ if(EPISODES[i].id === id) return EPISODES[i]; }
+  return null;
+}
+function getReview(ep, id){
+  for(var i=0;i<ep.reviews.length;i++){ if(ep.reviews[i].id === id) return ep.reviews[i]; }
+  return null;
+}
+function emptyStore(){ return {v:1, clears:{}, endings:{}, pins:{}, tries:{}}; }
+function loadStore(){
+  var base = emptyStore();
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return base;
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== 'object') return base;
+    return {v:1, clears:(o.clears && typeof o.clears === 'object') ? o.clears : {}, endings:(o.endings && typeof o.endings === 'object') ? o.endings : {}, pins:(o.pins && typeof o.pins === 'object') ? o.pins : {}, tries:(o.tries && typeof o.tries === 'object') ? o.tries : {}};
+  }catch(e){ return base; }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+
+/* ─────────────── views ─────────────── */
+function showView(name){
+  $('#view-home').hidden = name !== 'home';
+  $('#view-case').hidden = name !== 'case';
+  $('#view-ending').hidden = name !== 'ending';
+  document.body.dataset.view = name;
+  if(name === 'home') renderHome();
+}
+
+/* ─────────────── home ─────────────── */
+function renderHome(){
+  var clearedCount = 0;
+  for(var i=0;i<EPISODES.length;i++){ if(store.clears[EPISODES[i].id]) clearedCount++; }
+  $('#mastProgress').textContent = '해결 ' + clearedCount + ' / ' + EPISODES.length;
+
+  $('#epGrid').innerHTML = EPISODES.map(function(ep){
+    var rec = store.clears[ep.id];
+    var status = rec
+      ? '<span class="grade-stamp" title="추리 등급 ' + rec.grade + ' · 해결"><b>' + rec.grade + '</b><small>해결</small></span>'
+      : '<span class="stamp-todo">미해결</span>';
+    return '<article class="ep-card' + (rec ? ' is-cleared' : '') + '" data-ep="' + ep.id + '">' +
+      '<button class="ep-open" type="button" data-open-ep="' + ep.id + '">' +
+        '<span class="ep-top"><span class="kicker">EP. ' + ep.no + '</span>' + status + '</span>' +
+        '<span class="ep-title">' + esc(ep.title) + '</span>' +
+        '<span class="ep-venue">' + esc(ep.venue) + ' · ' + esc(ep.kind) + '</span>' +
+        '<span class="ep-sum">' + esc(ep.summary) + '</span>' +
+        '<span class="ep-foot"><span>리뷰 ' + ep.reviews.length + '장 · ' + esc(ep.period) + '</span>' +
+        '<span class="ep-go">사건 파일 열기 <span aria-hidden="true">→</span></span></span>' +
+      '</button></article>';
+  }).join('');
+
+  $('#endingGrid').innerHTML = EPISODES.map(function(ep){
+    var en = store.endings[ep.id];
+    if(en){
+      return '<article class="ending-tile is-open" data-ending="' + ep.id + '">' +
+        '<div class="et-top"><span class="kicker">엔딩 ' + ep.no + '</span>' +
+        '<span class="grade-stamp" title="추리 등급 ' + en.grade + '"><b>' + en.grade + '</b></span></div>' +
+        '<h3 class="et-title">' + esc(ep.ending.title) + '</h3>' +
+        '<p class="et-line">' + esc(ep.ending.epilogue) + '</p>' +
+        '<p class="et-foot">EP. ' + ep.no + ' 해결 · ' + esc(String(en.clearedAt || '').slice(0, 10)) + '</p>' +
+      '</article>';
+    }
+    return '<article class="ending-tile is-locked">' +
+      '<div class="et-top"><span class="kicker">엔딩 ' + ep.no + '</span><span class="lock-mark" aria-hidden="true">?</span></div>' +
+      '<h3 class="et-title">아직 닫히지 않은 이야기</h3>' +
+      '<p class="et-line">EP. ' + ep.no + ' 「' + esc(ep.title) + '」을 해결하면 열립니다.</p>' +
+      '<p class="et-foot">잠김</p>' +
+    '</article>';
+  }).join('');
+
+  // reset button text stays as-is unless armed
+  if(!armedReset){
+    var rb = $('#resetRecords');
+    rb.textContent = '기록 지우기';
+    rb.classList.remove('is-armed');
+  }
+}
+
+/* ─────────────── case ─────────────── */
+function dayLabel(when){
+  var d = when.split(' ')[0].split('.').map(Number);
+  var wd = WEEK[new Date(d[0], d[1]-1, d[2]).getDay()];
+  return d[1] + '월 ' + d[2] + '일, ' + wd + '요일';
+}
+function starsHtml(n){
+  var out = '';
+  for(var i=1;i<=5;i++){ out += '<span class="' + (i<=n ? 'on' : 'off') + '">' + (i<=n ? '★' : '☆') + '</span>'; }
+  return '<span class="stars" role="img" aria-label="별점 ' + n + '점 (5점 만점)">' + out + '</span><span class="star-num">' + n + '.0</span>';
+}
+
+function openCase(epId){
+  var ep = getEp(epId);
+  if(!ep) return;
+  cur.epId = epId;
+  if(!Array.isArray(store.pins[epId])) store.pins[epId] = [];
+  $('#caseKicker').textContent = '사건 파일 · EP. ' + ep.no;
+  $('#caseTitle').textContent = ep.title;
+  $('#caseMeta').textContent = ep.venue + ' · ' + ep.kind + ' · ' + ep.period + (ep.trend ? ' · ' + ep.trend : '');
+  $('#caseBriefing').textContent = ep.briefing;
+  $('#revCount').textContent = String(ep.reviews.length);
+  $('#noteQ').textContent = ep.question;
+  renderReviews(ep);
+  updatePinUI();
+  showView('case');
+  window.scrollTo(0, 0);
+}
+
+function renderReviews(ep){
+  var pins = store.pins[ep.id] || [];
+  var lastDay = '';
+  var html = '';
+  ep.reviews.forEach(function(rv){
+    var day = rv.when.split(' ')[0];
+    if(day !== lastDay){
+      html += '<div class="day-sep" aria-hidden="true"><span>' + dayLabel(rv.when) + '</span></div>';
+      lastDay = day;
+    }
+    var pinned = pins.indexOf(rv.id) >= 0;
+    var replyHtml = rv.reply
+      ? '<div class="rev-reply"><span class="reply-label">' + esc(ep.replyLabel) + '</span><p>' + esc(rv.reply) + '</p></div>'
+      : '';
+    var badgeHtml = (rv.badges && rv.badges.length)
+      ? '<div class="rev-badges">' + rv.badges.map(function(b){
+          return '<span class="badge"><span class="badge-tag">첨부 단서</span><span class="badge-text"><b>' + esc(b.label) + '</b><span>' + esc(b.detail) + '</span></span></span>';
+        }).join('') + '</div>'
+      : '';
+    html += '<article class="review' + (pinned ? ' is-pinned' : '') + '" data-id="' + rv.id + '" data-pinned="' + pinned + '">' +
+      '<div class="rev-card">' +
+        '<header class="rev-top">' +
+          '<div class="rev-who"><span class="monogram" aria-hidden="true">' + esc(rv.author.slice(0,1)) + '</span>' +
+          '<div class="rev-who-text"><span class="rev-author">' + esc(rv.author) + '</span><span class="rev-when">' + esc(rv.when) + '</span></div></div>' +
+          '<div class="rev-score">' + starsHtml(rv.stars) + '</div>' +
+        '</header>' +
+        '<p class="rev-body">' + esc(rv.body) + '</p>' +
+        replyHtml + badgeHtml +
+        '<footer class="rev-foot">' +
+          '<button class="pin-btn" type="button" data-pin="' + rv.id + '" aria-pressed="' + pinned + '">' + PIN_SVG +
+            '<span class="pin-label">' + (pinned ? '핀 뽑기' : '이 리뷰에 핀 꽂기') + '</span></button>' +
+          '<span class="pin-note">' + (pinned ? '근거 후보로 표시됨' : '모순이 의심되면 핀을 꽂아 두세요') + '</span>' +
+          '<span class="pinned-stamp" aria-hidden="true">핀 꽂힘</span>' +
+        '</footer>' +
+      '</div></article>';
+  });
+  $('#reviewList').innerHTML = html;
+}
+
+function updatePinUI(){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  var pins = store.pins[ep.id] || [];
+  $('#pinSummary').textContent = '핀 ' + pins.length + '개';
+  $('#pinCount').textContent = String(pins.length);
+  var ul = $('#pinList');
+  if(!pins.length){
+    ul.innerHTML = '<li class="pin-empty">아직 핀을 꽂지 않았어요. 서로 모순되는 리뷰에 핀을 꽂아 보세요.</li>';
+    return;
+  }
+  ul.innerHTML = pins.map(function(id){
+    var rv = getReview(ep, id);
+    if(!rv) return '';
+    return '<li><button type="button" class="pin-chip" data-jump="' + id + '">' +
+      '<span class="pc-author">' + esc(rv.author) + '</span><span class="pc-when">' + esc(rv.when) + '</span></button></li>';
+  }).join('');
+}
+
+function togglePin(id){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  var pins = store.pins[ep.id];
+  if(!Array.isArray(pins)) pins = store.pins[ep.id] = [];
+  var i = pins.indexOf(id);
+  if(i >= 0) pins.splice(i, 1); else pins.push(id);
+  saveStore();
+  var art = document.querySelector('.review[data-id="' + id + '"]');
+  if(art){
+    var pinned = pins.indexOf(id) >= 0;
+    art.dataset.pinned = String(pinned);
+    art.classList.toggle('is-pinned', pinned);
+    var btn = art.querySelector('.pin-btn');
+    if(btn){
+      btn.setAttribute('aria-pressed', String(pinned));
+      var lab = btn.querySelector('.pin-label');
+      if(lab) lab.textContent = pinned ? '핀 뽑기' : '이 리뷰에 핀 꽂기';
+    }
+    var note = art.querySelector('.pin-note');
+    if(note) note.textContent = pinned ? '근거 후보로 표시됨' : '모순이 의심되면 핀을 꽂아 두세요';
+  }
+  updatePinUI();
+}
+
+/* ─────────────── deduction ─────────────── */
+function openDeduct(){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  selectedCause = null;
+  selectedEv = [];
+  $('#deductKicker').textContent = '최종 추리 · EP. ' + ep.no + ' ' + ep.title;
+  $('#deductTitle').textContent = ep.question;
+  $('#causeOpts').innerHTML = ep.options.map(function(o, i){
+    return '<button type="button" class="cause-opt" role="radio" aria-checked="false" data-cause="' + o.id + '">' +
+      '<span class="cause-letter" aria-hidden="true">' + 'ABCD'.charAt(i) + '</span>' +
+      '<span class="cause-text">' + esc(o.text) + '</span></button>';
+  }).join('');
+  var pins = store.pins[ep.id] || [];
+  $('#evList').innerHTML = ep.reviews.map(function(rv){
+    var pinned = pins.indexOf(rv.id) >= 0;
+    var shortBody = rv.body.length > 46 ? rv.body.slice(0, 46) + '…' : rv.body;
+    return '<button type="button" class="ev-item" aria-pressed="false" data-ev="' + rv.id + '">' +
+      '<span class="ev-box" aria-hidden="true"></span>' +
+      '<span class="ev-main">' +
+        '<span class="ev-top"><b class="ev-author">' + esc(rv.author) + '</b>' +
+        '<span class="ev-meta">' + esc(rv.when) + ' · 별점 ' + rv.stars + '</span>' +
+        (pinned ? '<em class="ev-pin">핀 꽂음</em>' : '') + '</span>' +
+        '<span class="ev-quote">' + esc(shortBody) + '</span>' +
+      '</span></button>';
+  }).join('');
+  var fb = $('#deductFeedback');
+  fb.hidden = true;
+  fb.innerHTML = '';
+  updateDeductUI();
+  var modal = $('#deduct');
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  var sb = modal.querySelector('.sheet-body');
+  if(sb) sb.scrollTop = 0;
+  setTimeout(function(){ var b = $('#deductClose'); if(b) b.focus(); }, 30);
+}
+
+function closeDeduct(){
+  $('#deduct').hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+function updateDeductUI(){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  var opts = document.querySelectorAll('#causeOpts .cause-opt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].setAttribute('aria-checked', String(opts[i].dataset.cause === selectedCause));
+  }
+  var items = document.querySelectorAll('#evList .ev-item');
+  for(var j=0;j<items.length;j++){
+    items[j].setAttribute('aria-pressed', String(selectedEv.indexOf(items[j].dataset.ev) >= 0));
+  }
+  $('#evCount').textContent = selectedEv.length + ' / 2';
+  var hint = $('#evHint');
+  var full = selectedEv.length >= 2;
+  hint.classList.toggle('warn', full && hint.dataset.warned === '1');
+  if(!(full && hint.dataset.warned === '1')){
+    hint.textContent = '핀을 꽂아 둔 리뷰에는 ‘핀 꽂음’ 표시가 붙습니다. 근거는 2건까지 고를 수 있어요.';
+    hint.dataset.warned = '0';
+  }
+  $('#deductSubmit').disabled = !(selectedCause && selectedEv.length === 2);
+}
+
+function selectCause(id){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  for(var i=0;i<ep.options.length;i++){ if(ep.options[i].id === id){ selectedCause = id; break; } }
+  updateDeductUI();
+}
+
+function toggleEvidence(id){
+  var ep = getEp(cur.epId);
+  if(!ep) return;
+  var i = selectedEv.indexOf(id);
+  if(i >= 0){
+    selectedEv.splice(i, 1);
+  } else if(selectedEv.length >= 2){
+    var hint = $('#evHint');
+    hint.textContent = '근거는 2건까지 고를 수 있어요. 하나를 해제한 뒤 다시 골라 주세요.';
+    hint.classList.add('warn');
+    hint.dataset.warned = '1';
+    return;
+  } else {
+    selectedEv.push(id);
+  }
+  updateDeductUI();
+}
+
+function submitDeduction(){
+  var ep = getEp(cur.epId);
+  if(!ep || !selectedCause || selectedEv.length !== 2) return;
+  var n = (store.tries[ep.id] || 0) + 1;
+  store.tries[ep.id] = n;
+  saveStore();
+  if(selectedCause !== ep.correct){
+    var fb = $('#deductFeedback');
+    fb.innerHTML = '<p class="kicker">추리 결과 · C등급 (오답)</p>' +
+      '<h3>원인이 어긋났어요.</h3>' +
+      '<p>' + esc(ep.wrongFeedback[selectedCause] || '') + '</p>' +
+      '<p class="fb-tries">' + n + '번째 추리 · 근거와 원인을 다시 고를 수 있어요.</p>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-retry="1">다시 추리하기</button>';
+    fb.hidden = false;
+    fb.scrollIntoView({block:'nearest'});
+    return;
+  }
+  var pts = 0;
+  selectedEv.forEach(function(id){
+    var rv = getReview(ep, id);
+    if(rv) pts += WEIGHT_PT[rv.weight];
+  });
+  var grade = pts >= 4 ? 'S' : (pts === 3 ? 'A' : 'B');
+  var evidence = selectedEv.slice();
+  var pinsCount = (store.pins[ep.id] || []).length;
+  var nowIso = new Date().toISOString();
+  var rec = {grade:grade, causeId:selectedCause, evidence:evidence, pins:pinsCount, tries:n, clearedAt:nowIso};
+  var prev = store.clears[ep.id];
+  var isNewBest = !prev || RANK[grade] > RANK[prev.grade];
+  if(isNewBest){
+    store.clears[ep.id] = rec;
+    store.endings[ep.id] = {id:ep.ending.id, title:ep.ending.title, grade:grade, clearedAt:nowIso};
+  }
+  saveStore();
+  lastResult = {epId:ep.id, grade:grade, causeId:selectedCause, evidence:evidence, pins:pinsCount, tries:n, clearedAt:nowIso, prevBest:prev ? prev.grade : null, isNewBest:isNewBest};
+  closeDeduct();
+  openEnding(lastResult);
+}
+
+/* ─────────────── ending ─────────────── */
+function gradeNote(grade){
+  if(grade === 'S') return '핵심 근거 2건을 모두 짚었습니다. 흔들림 없는 추리입니다.';
+  if(grade === 'A') return '핵심 근거 1건과 보조 근거 1건을 짚었습니다. 정확한 추리입니다.';
+  if(grade === 'B') return '원인은 맞혔지만 근거가 조금 약했습니다. 다음엔 핵심 근거 2건에 도전해 보세요.';
+  return '원인이 어긋났습니다.';
+}
+
+function openEnding(res){
+  var ep = getEp(res.epId);
+  if(!ep) return;
+  var best = store.clears[ep.id] ? store.clears[ep.id].grade : res.grade;
+  var idx = -1;
+  for(var i=0;i<EPISODES.length;i++){ if(EPISODES[i].id === ep.id) idx = i; }
+
+  $('#endingKicker').textContent = (res.prevBest ? '재추리 완료' : '사건 해결') + ' · EP. ' + ep.no;
+  var seal = $('#endingSeal');
+  seal.className = 'seal-big grade-' + res.grade;
+  seal.innerHTML = '<span>추리 등급</span><b>' + res.grade + '</b>';
+  seal.setAttribute('aria-label', '추리 등급 ' + res.grade);
+  seal.removeAttribute('aria-hidden');
+  $('#endingTitle').textContent = ep.title;
+  $('#endingMeta').textContent = ep.venue + ' · ' + ep.kind + ' · ' + ep.period;
+  $('#endingNote').textContent = gradeNote(res.grade);
+
+  var causeOpt = null;
+  for(var k=0;k<ep.options.length;k++){ if(ep.options[k].id === res.causeId) causeOpt = ep.options[k]; }
+  $('#endingCause').textContent = causeOpt ? causeOpt.text : '';
+
+  var keyCount = 0;
+  var evHtml = res.evidence.map(function(id, n){
+    var rv = getReview(ep, id);
+    if(!rv) return '';
+    if(rv.weight === 'key') keyCount++;
+    return '<article class="picked-ev" data-weight="' + rv.weight + '">' +
+      '<div class="pe-top"><span class="pe-no">근거 ' + (n + 1) + '</span>' +
+      '<span class="pe-weight w-' + rv.weight + '">' + WEIGHT_LABEL[rv.weight] + '</span></div>' +
+      '<div class="pe-who"><b>' + esc(rv.author) + '</b><span>' + esc(rv.when) + ' · 별점 ' + rv.stars + '</span></div>' +
+      '<p class="pe-body">“' + esc(rv.body) + '”</p>' +
+    '</article>';
+  }).join('');
+  $('#endingEvidence').innerHTML = evHtml;
+  $('#endingEvCount').textContent = '핵심 근거 ' + keyCount + ' / 2';
+
+  $('#endingTimeline').innerHTML = ep.timeline.map(function(t){
+    return '<li class="tl-item"><span class="tl-when">' + esc(t.when) + '</span>' +
+      '<div class="tl-main"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div></li>';
+  }).join('');
+
+  $('#endingCardKicker').textContent = '엔딩 도감 · ' + ep.no + (res.isNewBest ? ' · 새로 수집' : ' · 수집 완료');
+  $('#endingCardTitle').textContent = ep.ending.title;
+  $('#endingCardEpilogue').textContent = ep.ending.epilogue;
+
+  var stats = '의심 핀 ' + res.pins + '개 · 추리 ' + res.tries + '회 · 최고 등급 ' + best;
+  if(best !== res.grade) stats += ' (이번 등급 ' + res.grade + ')';
+  $('#endingStats').textContent = stats;
+
+  var nextBtn = $('#nextEp');
+  if(idx >= 0 && idx < EPISODES.length - 1){
+    nextBtn.hidden = false;
+    nextBtn.textContent = '다음 에피소드 · EP. ' + EPISODES[idx + 1].no + ' →';
+    nextBtn.dataset.next = EPISODES[idx + 1].id;
+  } else {
+    nextBtn.hidden = true;
+    nextBtn.dataset.next = '';
+  }
+
+  var cs = $('#copyStatus');
+  cs.textContent = '';
+  cs.classList.remove('is-ok');
+  $('#copyResult').textContent = '결과 텍스트 복사';
+
+  showView('ending');
+  window.scrollTo(0, 0);
+}
+
+function buildResultText(){
+  if(!lastResult) return '';
+  var ep = getEp(lastResult.epId);
+  var best = store.clears[ep.id] ? store.clears[ep.id].grade : lastResult.grade;
+  var causeOpt = null;
+  for(var i=0;i<ep.options.length;i++){ if(ep.options[i].id === lastResult.causeId) causeOpt = ep.options[i]; }
+  var evLines = lastResult.evidence.map(function(id, n){
+    var rv = getReview(ep, id);
+    var q = rv.body.length > 54 ? rv.body.slice(0, 54) + '…' : rv.body;
+    return (n + 1) + ') ' + rv.author + ' · ' + rv.when + ' · 별점 ' + rv.stars + ' — “' + q + '” [' + WEIGHT_LABEL[rv.weight] + ']';
+  });
+  return [
+    '「Last Review — 마지막 리뷰」 EP.' + ep.no + ' ' + ep.title,
+    '추리 등급: ' + lastResult.grade + ' (최고 기록 ' + best + ')',
+    '밝힌 원인: ' + (causeOpt ? causeOpt.text : ''),
+    '핵심 근거:',
+    evLines.join('\n'),
+    '해설: ' + ep.solveLine,
+    '엔딩 카드: ' + ep.ending.title + ' — ' + ep.ending.epilogue,
+    '추리 ' + lastResult.tries + '회 · 의심 핀 ' + lastResult.pins + '개 · 해결일 ' + String(lastResult.clearedAt).slice(0, 10),
+    '모든 가게·앱·인물은 가상의 픽션입니다.'
+  ].join('\n');
+}
+
+function copyResult(){
+  var text = buildResultText();
+  var status = $('#copyStatus');
+  var btn = $('#copyResult');
+  function done(ok){
+    status.textContent = ok ? '결과 텍스트를 클립보드에 복사했어요.' : '복사에 실패했어요. 다시 한 번 눌러 주세요.';
+    status.classList.toggle('is-ok', ok);
+    btn.textContent = ok ? '복사됨 ✓' : '결과 텍스트 복사';
+    if(ok){ setTimeout(function(){ btn.textContent = '결과 텍스트 복사'; }, 2400); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+  } else {
+    done(legacyCopy(text));
+  }
+}
+function legacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function handleReset(){
+  var btn = $('#resetRecords');
+  if(!armedReset){
+    armedReset = true;
+    btn.textContent = '정말 지울까요? 한 번 더 누르기';
+    btn.classList.add('is-armed');
+    return;
+  }
+  armedReset = false;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  store = emptyStore();
+  lastResult = null;
+  btn.textContent = '기록 지우기';
+  btn.classList.remove('is-armed');
+  renderHome();
+}
+
+/* ─────────────── events ─────────────── */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(!(t instanceof Element)) return;
+
+  var openEp = t.closest('[data-open-ep]');
+  if(openEp){ openCase(openEp.dataset.openEp); return; }
+
+  var pinBtn = t.closest('[data-pin]');
+  if(pinBtn){ togglePin(pinBtn.dataset.pin); return; }
+
+  var jump = t.closest('[data-jump]');
+  if(jump){
+    var art = document.querySelector('.review[data-id="' + jump.dataset.jump + '"]');
+    if(art) art.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  var cause = t.closest('[data-cause]');
+  if(cause){ selectCause(cause.dataset.cause); return; }
+
+  var ev = t.closest('[data-ev]');
+  if(ev){ toggleEvidence(ev.dataset.ev); return; }
+
+  var retry = t.closest('[data-retry]');
+  if(retry){ var fb = $('#deductFeedback'); fb.hidden = true; fb.innerHTML = ''; return; }
+
+  if(t.closest('[data-close]')){ closeDeduct(); return; }
+});
+
+$('#backHome').addEventListener('click', function(){ showView('home'); window.scrollTo(0, 0); });
+$('#toHome').addEventListener('click', function(){ showView('home'); window.scrollTo(0, 0); });
+$('#openDeductTop').addEventListener('click', openDeduct);
+$('#openDeductSide').addEventListener('click', openDeduct);
+$('#deductClose').addEventListener('click', closeDeduct);
+$('#deductCancel').addEventListener('click', closeDeduct);
+$('#deductSubmit').addEventListener('click', submitDeduction);
+$('#copyResult').addEventListener('click', copyResult);
+$('#resetRecords').addEventListener('click', handleReset);
+$('#nextEp').addEventListener('click', function(){
+  var next = this.dataset.next;
+  if(next) openCase(next);
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !$('#deduct').hidden) closeDeduct();
+});
+
+/* ─────────────── boot ─────────────── */
+showView('home');
+})();
+</script>
+</body>
+</html>
