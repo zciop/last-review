@@ -1,6 +1,6 @@
 # 마지막 리뷰 (Last Review) v0.1.0 — Playwright E2E 결과
 
-- 실행: 2026-12-30T16:10:44
+- 실행: 2026-12-30T18:48:14
 - 결과: **90 / 90 PASS** · failed=0
 - 콘솔 에러: 0 · 페이지 에러: 0 · 외부 요청: 0
 
@@ -49,8 +49,8 @@
 | 41 | EP1 클리어: 해설 타임라인 9개 | PASS | 9 |
 | 42 | EP1 클리어: 엔딩 카드 수집 | PASS | 엔딩 도감 · 01 · 새로 수집 |
 | 43 | EP1 클리어: 통계(핀 2·추리 2회·최고 S) | PASS | 의심 핀 2개 · 추리 2회 · 최고 등급 S |
-| 44 | 저장: clears.ep1(등급 S·근거 r2,r7·tries 2) | PASS | {"grade": "S", "causeId": "b", "evidence": ["r2", "r7"], "pins": 2, "tries": 2, "clearedAt": "2026-12-30T07:10:32.972Z"} |
-| 45 | 저장: endings.ep1 엔딩 도감 등록 | PASS | {"id": "ending-ep1", "title": "새벽 4시의 빈 계산대", "grade": "S", "clearedAt": "2026-12-30T07:10:32.972Z"} |
+| 44 | 저장: clears.ep1(등급 S·근거 r2,r7·tries 2) | PASS | {"grade": "S", "causeId": "b", "evidence": ["r2", "r7"], "pins": 2, "tries": 2, "clearedAt": "2026-12-30T09:48:03.719Z"} |
+| 45 | 저장: endings.ep1 엔딩 도감 등록 | PASS | {"id": "ending-ep1", "title": "새벽 4시의 빈 계산대", "grade": "S", "clearedAt": "2026-12-30T09:48:03.719Z"} |
 | 46 | EP1 클리어: 가로 오버플로 없음 | PASS | {'sw': 1440, 'iw': 1440} |
 | 47 | 복사: 상태 문구 표시 | PASS | 결과 텍스트를 클립보드에 복사했어요. |
 | 48 | 복사: 클립보드에 결과 전문(원인·근거·해설·엔딩) | PASS | 588자 |
@@ -99,14 +99,16 @@
 
 ## 스크린샷
 
-- `desktop-start` — `/workspace/downloads/last-review-shots/desktop-start.png`
-- `desktop-case` — `/workspace/downloads/last-review-shots/desktop-case.png`
-- `desktop-case-pinned` — `/workspace/downloads/last-review-shots/desktop-case-pinned.png`
-- `desktop-deduction` — `/workspace/downloads/last-review-shots/desktop-deduction.png`
-- `desktop-deduction-wrong` — `/workspace/downloads/last-review-shots/desktop-deduction-wrong.png`
-- `desktop-ending` — `/workspace/downloads/last-review-shots/desktop-ending.png`
-- `desktop-home-full` — `/workspace/downloads/last-review-shots/desktop-home-full.png`
-- `mobile-start` — `/workspace/downloads/last-review-shots/mobile-start.png`
-- `mobile-case` — `/workspace/downloads/last-review-shots/mobile-case.png`
-- `mobile-deduction` — `/workspace/downloads/last-review-shots/mobile-deduction.png`
-- `mobile-ending` — `/workspace/downloads/last-review-shots/mobile-ending.png`
+E2E 실행 시 `LR_SHOTS_DIR`(기본 `e2e-shots/`)에 저장되는 파일:
+
+- `desktop-start` — `e2e-shots/desktop-start.png`
+- `desktop-case` — `e2e-shots/desktop-case.png`
+- `desktop-case-pinned` — `e2e-shots/desktop-case-pinned.png`
+- `desktop-deduction` — `e2e-shots/desktop-deduction.png`
+- `desktop-deduction-wrong` — `e2e-shots/desktop-deduction-wrong.png`
+- `desktop-ending` — `e2e-shots/desktop-ending.png`
+- `desktop-home-full` — `e2e-shots/desktop-home-full.png`
+- `mobile-start` — `e2e-shots/mobile-start.png`
+- `mobile-case` — `e2e-shots/mobile-case.png`
+- `mobile-deduction` — `e2e-shots/mobile-deduction.png`
+- `mobile-ending` — `e2e-shots/mobile-ending.png`

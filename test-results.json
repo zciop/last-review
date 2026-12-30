@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:10:44",
+  "generatedAt": "2026-12-30T18:48:14",
   "total": 90,
   "passed": 90,
   "failed": 0,
@@ -7,17 +7,17 @@
   "pageErrors": [],
   "externalRequests": [],
   "screenshots": {
-    "desktop-start": "/workspace/downloads/last-review-shots/desktop-start.png",
-    "desktop-case": "/workspace/downloads/last-review-shots/desktop-case.png",
-    "desktop-case-pinned": "/workspace/downloads/last-review-shots/desktop-case-pinned.png",
-    "desktop-deduction": "/workspace/downloads/last-review-shots/desktop-deduction.png",
-    "desktop-deduction-wrong": "/workspace/downloads/last-review-shots/desktop-deduction-wrong.png",
-    "desktop-ending": "/workspace/downloads/last-review-shots/desktop-ending.png",
-    "desktop-home-full": "/workspace/downloads/last-review-shots/desktop-home-full.png",
-    "mobile-start": "/workspace/downloads/last-review-shots/mobile-start.png",
-    "mobile-case": "/workspace/downloads/last-review-shots/mobile-case.png",
-    "mobile-deduction": "/workspace/downloads/last-review-shots/mobile-deduction.png",
-    "mobile-ending": "/workspace/downloads/last-review-shots/mobile-ending.png"
+    "desktop-start": "e2e-shots/desktop-start.png",
+    "desktop-case": "e2e-shots/desktop-case.png",
+    "desktop-case-pinned": "e2e-shots/desktop-case-pinned.png",
+    "desktop-deduction": "e2e-shots/desktop-deduction.png",
+    "desktop-deduction-wrong": "e2e-shots/desktop-deduction-wrong.png",
+    "desktop-ending": "e2e-shots/desktop-ending.png",
+    "desktop-home-full": "e2e-shots/desktop-home-full.png",
+    "mobile-start": "e2e-shots/mobile-start.png",
+    "mobile-case": "e2e-shots/mobile-case.png",
+    "mobile-deduction": "e2e-shots/mobile-deduction.png",
+    "mobile-ending": "e2e-shots/mobile-ending.png"
   },
   "checks": [
     {
@@ -238,12 +238,12 @@
     {
       "name": "저장: clears.ep1(등급 S·근거 r2,r7·tries 2)",
       "pass": true,
-      "detail": "{\"grade\": \"S\", \"causeId\": \"b\", \"evidence\": [\"r2\", \"r7\"], \"pins\": 2, \"tries\": 2, \"clearedAt\": \"2026-12-30T07:10:32.972Z\"}"
+      "detail": "{\"grade\": \"S\", \"causeId\": \"b\", \"evidence\": [\"r2\", \"r7\"], \"pins\": 2, \"tries\": 2, \"clearedAt\": \"2026-12-30T09:48:03.719Z\"}"
     },
     {
       "name": "저장: endings.ep1 엔딩 도감 등록",
       "pass": true,
-      "detail": "{\"id\": \"ending-ep1\", \"title\": \"새벽 4시의 빈 계산대\", \"grade\": \"S\", \"clearedAt\": \"2026-12-30T07:10:32.972Z\"}"
+      "detail": "{\"id\": \"ending-ep1\", \"title\": \"새벽 4시의 빈 계산대\", \"grade\": \"S\", \"clearedAt\": \"2026-12-30T09:48:03.719Z\"}"
     },
     {
       "name": "EP1 클리어: 가로 오버플로 없음",
